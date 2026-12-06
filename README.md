@@ -14,6 +14,11 @@ Part of a team comparison: Transformer vs. CNN, ResNet vs. CNN and LSTM vs. CNN 
 5. **Evaluation**: per-class F1 thresholds tuned on fold 9; single test run on fold 10.
 6. **Explainability**: occlusion maps over twenty 0.5 s windows.
 
+## Notebooks
+| Part | Notebook | Open |
+|---|---|---|
+| 1. Data | [01_data.ipynb](notebooks/01_data.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/euroSaharut/lstm-vs-cnn-ecg/blob/main/notebooks/01_data.ipynb) |
+
 Full task specification: [task_euro.md](task_euro.md)
 
 ## Environment
