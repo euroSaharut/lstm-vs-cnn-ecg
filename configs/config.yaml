@@ -1,0 +1,37 @@
+# Shared settings for every part. Paths are relative to the project folder.
+seed: 42
+
+paths:
+  raw_dir: data/raw          # PTB-XL CSVs + records100/ (git-ignored)
+  cache_dir: data/cache      # .npy arrays, meta.csv (git-ignored)
+  checkpoint_dir: checkpoints  # model weights (git-ignored)
+  figure_dir: figures        # PNG figures (committed)
+  results_dir: results       # result tables (committed)
+
+data:
+  mirror: https://physionet-open.s3.amazonaws.com
+  prefix: ptb-xl/1.0.3
+  sampling_rate: 100         # use records100 (1,000 steps x 12 leads)
+  classes: [NORM, MI, STTC, CD, HYP]
+  folds:                     # official strat_fold split, never a random split
+    train: [1, 2, 3, 4, 5, 6, 7, 8]
+    val: [9]
+    test: [10]               # used once, at the very end
+  expected_counts:           # different numbers mean a bug
+    total: 21388
+    train: 17084
+    val: 2146
+    test: 2158
+
+preprocessing:               # Part 2
+  bandpass_low: 0.5
+  bandpass_high: 40.0
+  filter_order: 3
+
+training:                    # Part 4 (same for every model)
+  batch_size: 64
+  lr: 0.001
+  weight_decay: 0.01
+  max_epochs: 50
+  patience: 8
+  lstm_grad_clip: 1.0

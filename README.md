@@ -14,12 +14,25 @@ Part of a team comparison: Transformer vs. CNN, ResNet vs. CNN and LSTM vs. CNN 
 5. **Evaluation**: per-class F1 thresholds tuned on fold 9; single test run on fold 10.
 6. **Explainability**: occlusion maps over twenty 0.5 s windows.
 
-## Notebooks
-| Part | Notebook | Open |
+## Scripts (run locally)
+| Part | Script | What it does |
 |---|---|---|
-| 1. Data | [01_data.ipynb](notebooks/01_data.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/euroSaharut/lstm-vs-cnn-ecg/blob/main/notebooks/01_data.ipynb) |
+| 1. Data | [src/download_data.py](src/download_data.py) | Download `records100/` + the two CSVs (~600 MB) to `data/raw/` |
+| 1. Data | [src/prepare_data.py](src/prepare_data.py) | Labels, official folds, `.npy` cache in `data/cache/`, count checks, figures |
+
+All settings are in [configs/config.yaml](configs/config.yaml). Results tables go to `results/`, figures to `figures/`.
+
+The original Colab notebook for Part 1 is kept for reference: [notebooks/01_data.ipynb](notebooks/01_data.ipynb).
 
 Full task specification: [task_euro.md](task_euro.md)
 
 ## Environment
-Google Colab (T4 GPU), Python, PyTorch. Data, cached `.npy` arrays and checkpoints live on Google Drive and are not committed.
+Runs locally on Windows with an NVIDIA RTX 4060 (8 GB), Python 3.11 and PyTorch 2.14.1 + CUDA 12.6. Data, cached `.npy` arrays and checkpoints stay in `data/` and `checkpoints/` and are not committed.
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install torch --index-url https://download.pytorch.org/whl/cu126
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe src\download_data.py
+.\.venv\Scripts\python.exe src\prepare_data.py
+```
