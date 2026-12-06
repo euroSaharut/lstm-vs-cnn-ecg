@@ -1,0 +1,16 @@
+# Data and caches (kept on Google Drive)
+data/
+records100/
+records500/
+*.npy
+*.npz
+*.csv
+# Model checkpoints
+*.pt
+*.pth
+checkpoints/
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
