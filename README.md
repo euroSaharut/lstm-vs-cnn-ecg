@@ -23,6 +23,7 @@ Part of a team comparison: Transformer vs. CNN, ResNet vs. CNN and LSTM vs. CNN 
 | 3. Models | [src/models.py](src/models.py) | CNN baseline, LSTM, BiLSTM, GRU (all take input `(batch, 1000, 12)`) |
 | 3. Models | [src/check_models.py](src/check_models.py) | Parameter counts, one real GPU batch per model, speed -> `results/models.md` |
 | 4. Training | [src/train.py](src/train.py) | `--model cnn|lstm|bilstm|gru`: AdamW, early stopping on val macro AUROC, logs, best checkpoint, curves |
+| 5. Evaluation | [src/evaluate.py](src/evaluate.py) | Per-class F1 thresholds on fold 9, single test on fold 10, bootstrap, ROC curves -> `results/test_results.md` |
 
 All settings are in [configs/config.yaml](configs/config.yaml). Results tables go to `results/`, figures to `figures/`.
 
@@ -44,4 +45,5 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe src\train.py --model cnn
 .\.venv\Scripts\python.exe src\train.py --model lstm
 .\.venv\Scripts\python.exe src\train.py --model bilstm
+.\.venv\Scripts\python.exe src\evaluate.py
 ```
