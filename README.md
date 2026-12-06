@@ -41,3 +41,6 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe src\preprocess.py
 .\.venv\Scripts\python.exe src\check_models.py
 ```
+
+## AI assistance notice
+The code in `src/` and `configs/`, the README updates and `CLAUDE.md` were written with the help of **Claude Code** (Anthropic's AI coding assistant, model Claude Opus 5.5), working from the task specification in [task_euro.md](task_euro.md). Claude also ran the scripts locally and committed the results. Commits made with Claude end with a `Co-Authored-By: Claude` line, so `git log` shows which changes it helped with. The project design, the task specification and responsibility for the results and their interpretation remain with the student.
