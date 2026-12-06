@@ -19,6 +19,7 @@ Part of a team comparison: Transformer vs. CNN, ResNet vs. CNN and LSTM vs. CNN 
 |---|---|---|
 | 1. Data | [src/download_data.py](src/download_data.py) | Download `records100/` + the two CSVs (~600 MB) to `data/raw/` |
 | 1. Data | [src/prepare_data.py](src/prepare_data.py) | Labels, official folds, `.npy` cache in `data/cache/`, count checks, figures |
+| 2. Preprocessing | [src/preprocess.py](src/preprocess.py) | Bandpass 0.5-40 Hz, per-lead standardisation from train only -> `data/cache/Xp_*.npy` |
 
 All settings are in [configs/config.yaml](configs/config.yaml). Results tables go to `results/`, figures to `figures/`.
 
@@ -35,4 +36,5 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe src\download_data.py
 .\.venv\Scripts\python.exe src\prepare_data.py
+.\.venv\Scripts\python.exe src\preprocess.py
 ```
