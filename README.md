@@ -22,10 +22,20 @@ Part of a team comparison: Transformer vs. CNN, ResNet vs. CNN and LSTM vs. CNN 
 | 2. Preprocessing | [src/preprocess.py](src/preprocess.py) | Bandpass 0.5-40 Hz, per-lead standardisation from train only -> `data/cache/Xp_*.npy` |
 | 3. Models | [src/models.py](src/models.py) | CNN baseline, LSTM, BiLSTM, GRU (all take input `(batch, 1000, 12)`) |
 | 3. Models | [src/check_models.py](src/check_models.py) | Parameter counts, one real GPU batch per model, speed -> `results/models.md` |
-| 4. Training | [src/train.py](src/train.py) | `--model cnn|lstm|bilstm|gru`: AdamW, early stopping on val macro AUROC, logs, best checkpoint, curves |
+| 4. Training | [src/train.py](src/train.py) | `--model` cnn / lstm / bilstm / gru: AdamW, early stopping on val macro AUROC, logs, best checkpoint, curves |
 | 5. Evaluation | [src/evaluate.py](src/evaluate.py) | Per-class F1 thresholds on fold 9, single test on fold 10, bootstrap, ROC curves -> `results/test_results.md` |
+| 6. Occlusion | [src/occlusion.py](src/occlusion.py) | 0.5 s occlusion maps (CNN vs. LSTM) and a beat-aligned ST-segment check -> `results/occlusion.md` |
 
 All settings are in [configs/config.yaml](configs/config.yaml). Results tables go to `results/`, figures to `figures/`.
+
+## Results (test set, fold 10)
+| Model | Params | Test macro AUROC | Test macro F1 | Train time |
+|---|---|---|---|---|
+| CNN | 190,757 | 0.9245 | 0.742 | 31 s |
+| LSTM | 206,085 | 0.9247 | 0.745 | 219 s |
+| BiLSTM | 543,237 | 0.9260 | 0.743 | 276 s |
+
+Overall the LSTM and CNN are tied; per class, the LSTM is better on MI and the CNN on HYP. Details: [results/findings.md](results/findings.md), [results/test_results.md](results/test_results.md).
 
 The original Colab notebook for Part 1 is kept for reference: [notebooks/01_data.ipynb](notebooks/01_data.ipynb).
 
@@ -46,4 +56,5 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe src\train.py --model lstm
 .\.venv\Scripts\python.exe src\train.py --model bilstm
 .\.venv\Scripts\python.exe src\evaluate.py
+.\.venv\Scripts\python.exe src\occlusion.py
 ```
