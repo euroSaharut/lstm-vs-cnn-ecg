@@ -1,0 +1,11 @@
+# PyTorch with CUDA is installed separately (RTX 4060):
+#   .\.venv\Scripts\python.exe -m pip install torch --index-url https://download.pytorch.org/whl/cu126
+# Tested with torch 2.14.1+cu126.
+numpy
+scipy
+pandas
+wfdb
+scikit-learn
+matplotlib
+pyyaml
+tqdm

@@ -1,4 +1,6 @@
-# Data and caches (kept on Google Drive)
+# Local virtual environment
+.venv/
+# Data and caches (kept locally in data/, never committed)
 data/
 records100/
 records500/
