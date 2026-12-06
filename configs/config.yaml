@@ -28,6 +28,16 @@ preprocessing:               # Part 2
   bandpass_high: 40.0
   filter_order: 3
 
+models:                      # Part 3. All models take input (batch, 1000, 12)
+  cnn:                       # team baseline: same as Natdanai and Kantaphat
+    channels: [32, 64, 128, 128]
+    kernel_size: 7
+    dropout: 0.3
+  rnn:                       # lstm / bilstm / gru (gru = fallback if the LSTM is too slow)
+    hidden: 128
+    layers: 2
+    dropout: 0.3             # before the final layer, on the mean+max pooled features
+
 training:                    # Part 4 (same for every model)
   batch_size: 64
   lr: 0.001
