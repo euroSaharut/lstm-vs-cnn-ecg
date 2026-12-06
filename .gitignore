@@ -7,6 +7,8 @@ records500/
 *.npy
 *.npz
 *.csv
+# ...except small result tables and training logs, which are part of the hand-in
+!results/**/*.csv
 # Model checkpoints
 *.pt
 *.pth

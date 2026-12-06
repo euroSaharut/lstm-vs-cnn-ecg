@@ -22,6 +22,7 @@ Part of a team comparison: Transformer vs. CNN, ResNet vs. CNN and LSTM vs. CNN 
 | 2. Preprocessing | [src/preprocess.py](src/preprocess.py) | Bandpass 0.5-40 Hz, per-lead standardisation from train only -> `data/cache/Xp_*.npy` |
 | 3. Models | [src/models.py](src/models.py) | CNN baseline, LSTM, BiLSTM, GRU (all take input `(batch, 1000, 12)`) |
 | 3. Models | [src/check_models.py](src/check_models.py) | Parameter counts, one real GPU batch per model, speed -> `results/models.md` |
+| 4. Training | [src/train.py](src/train.py) | `--model cnn|lstm|bilstm|gru`: AdamW, early stopping on val macro AUROC, logs, best checkpoint, curves |
 
 All settings are in [configs/config.yaml](configs/config.yaml). Results tables go to `results/`, figures to `figures/`.
 
@@ -40,4 +41,7 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe src\prepare_data.py
 .\.venv\Scripts\python.exe src\preprocess.py
 .\.venv\Scripts\python.exe src\check_models.py
+.\.venv\Scripts\python.exe src\train.py --model cnn
+.\.venv\Scripts\python.exe src\train.py --model lstm
+.\.venv\Scripts\python.exe src\train.py --model bilstm
 ```
