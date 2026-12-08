@@ -6,12 +6,12 @@ Draft summary written alongside the code, to help explain the project. Rewrite i
 
 | Model | Params | Test macro AUROC (fold 10) | Test macro F1 | Train time |
 |---|---|---|---|---|
-| CNN | 190,757 | 0.9245 | 0.742 | 31 s |
-| LSTM | 206,085 | 0.9247 | 0.745 | 219 s |
-| BiLSTM | 543,237 | 0.9260 | 0.743 | 276 s |
+| CNN | 190,757 | 0.9245 | 0.742 | 41 s |
+| LSTM | 206,085 | 0.9247 | 0.745 | 231 s |
+| BiLSTM | 543,237 | 0.9260 | 0.743 | 371 s |
 
 - LSTM minus CNN = +0.0001 macro AUROC, 95% bootstrap interval −0.004 to +0.004: the test set cannot tell them apart.
-- So reading the ECG in time order does **not** work better overall than scanning it for shapes. The LSTM costs about 7 times more training time for the same score.
+- So reading the ECG in time order does **not** work better overall than scanning it for shapes. The LSTM costs about 5-7 times more training time for the same score (times vary a little with whatever else uses the GPU).
 - The CNN passes the team sanity check (val 0.9298, expected 0.92–0.93).
 
 ## 2. Per class: the two models are good at different things

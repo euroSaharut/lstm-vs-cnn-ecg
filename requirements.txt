@@ -9,3 +9,7 @@ scikit-learn
 matplotlib
 pyyaml
 tqdm
+# to run the hand-in notebook
+ipykernel
+nbclient
+nbformat

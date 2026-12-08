@@ -31,11 +31,17 @@ All settings are in [configs/config.yaml](configs/config.yaml). Results tables g
 ## Results (test set, fold 10)
 | Model | Params | Test macro AUROC | Test macro F1 | Train time |
 |---|---|---|---|---|
-| CNN | 190,757 | 0.9245 | 0.742 | 31 s |
-| LSTM | 206,085 | 0.9247 | 0.745 | 219 s |
-| BiLSTM | 543,237 | 0.9260 | 0.743 | 276 s |
+| CNN | 190,757 | 0.9245 | 0.742 | 41 s |
+| LSTM | 206,085 | 0.9247 | 0.745 | 231 s |
+| BiLSTM | 543,237 | 0.9260 | 0.743 | 371 s |
 
 Overall the LSTM and CNN are tied; per class, the LSTM is better on MI and the CNN on HYP. Details: [results/findings.md](results/findings.md), [results/test_results.md](results/test_results.md).
+
+**Hand-in notebook:** [notebooks/lstm_vs_cnn_full_pipeline.ipynb](notebooks/lstm_vs_cnn_full_pipeline.ipynb) runs all six parts from start to end and shows every table and figure (saved with its outputs). To re-run it, register the venv as a kernel once, then open the notebook with the kernel "Python (lstm-vs-cnn .venv)" and choose Run All:
+
+```powershell
+.\.venv\Scripts\python.exe -m ipykernel install --user --name lstm-vs-cnn --display-name "Python (lstm-vs-cnn .venv)"
+```
 
 The original Colab notebook for Part 1 is kept for reference: [notebooks/01_data.ipynb](notebooks/01_data.ipynb).
 

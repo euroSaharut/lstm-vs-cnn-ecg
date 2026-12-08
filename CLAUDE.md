@@ -6,7 +6,8 @@ Full spec: [task_euro.md](task_euro.md). Overview: [README.md](README.md).
 ## Environment (overrides the Colab / Google Drive notes in README and task_euro.md)
 - Run everything **locally** on this Windows PC: NVIDIA RTX 4060 (8 GB), Python 3.11. No Colab, no Google Drive.
 - Use the project venv: `.\.venv\Scripts\python.exe` (PyTorch with CUDA). Run `torch.cuda.is_available()` before training: it must be `True`.
-- Write plain Python scripts in `src/` and settings in `configs/`, and run them yourself. Don't write new notebooks; `notebooks/01_data.ipynb` stays for reference.
+- Write plain Python scripts in `src/` and settings in `configs/`, and run them yourself. `notebooks/01_data.ipynb` stays for reference.
+- The only other notebook is the hand-in `notebooks/lstm_vs_cnn_full_pipeline.ipynb`: it just runs the `src/` scripts in order and shows the results (kernel "Python (lstm-vs-cnn .venv)"). Put new logic in `src/`, not in the notebook.
 - Data, `.npy` caches and checkpoints go under `data/` and `checkpoints/`. All are git-ignored and must never be committed.
 
 ## Git

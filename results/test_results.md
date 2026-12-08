@@ -6,9 +6,9 @@ Checkpoints chosen by val macro AUROC; per-class thresholds chosen by best F1 on
 
 | Model | Params | Test macro AUROC | Test macro F1 | Macro precision | Macro recall | Val macro AUROC | Train time (s) |
 |---|---|---|---|---|---|---|---|
-| cnn | 190,757 | **0.9245** | 0.7423 | 0.7003 | 0.7956 | 0.9298 | 31 |
-| lstm | 206,085 | **0.9247** | 0.7450 | 0.7269 | 0.7648 | 0.9293 | 219 |
-| bilstm | 543,237 | **0.9260** | 0.7429 | 0.7046 | 0.7886 | 0.9309 | 276 |
+| cnn | 190,757 | **0.9245** | 0.7423 | 0.7003 | 0.7956 | 0.9298 | 41 |
+| lstm | 206,085 | **0.9247** | 0.7450 | 0.7269 | 0.7648 | 0.9293 | 231 |
+| bilstm | 543,237 | **0.9260** | 0.7429 | 0.7046 | 0.7886 | 0.9309 | 371 |
 
 ## Test AUROC per class
 
